@@ -1,0 +1,39 @@
+﻿services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gogi_user
+      POSTGRES_PASSWORD: karan-gogi
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports: ["5432:5432"]
+
+  research-worker:
+    build: ./research_worker
+    ports: ["8001:8001"]
+    depends_on: [postgres]
+
+  validator:
+    build: ./validator-agent
+    environment:
+      RESEARCH_WORKER_URL: http://research-worker:8001
+      VALIDATOR_PORT: "8000"
+    ports: ["8000:8000"]
+    depends_on: [postgres, research-worker]
+
+  engine:
+    build: ./engine
+    ports: ["8008:8008"]
+    depends_on: [postgres]
+
+  frontend:
+    build: ./agent-office
+    environment:
+      VITE_DISABLE_PROXY: "true"
+    ports: ["5173:5173"]
+    depends_on: [research-worker, validator, engine]
+
+volumes:
+  pgdata:
