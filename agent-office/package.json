@@ -1,0 +1,14 @@
+{
+  "name": "agent-office",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix webview-ui run dev --",
+    "build": "npm --prefix webview-ui run build",
+    "postinstall": "npm --prefix webview-ui install"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

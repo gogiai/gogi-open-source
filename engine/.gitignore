@@ -1,0 +1,16 @@
+@"
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+.history/
+# Secrets — never commit
+.env
+agent_dbs.json
+
+*.log
+llm_io.txt
+llm_io1.txt

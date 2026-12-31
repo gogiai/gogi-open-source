@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gogi": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.gogi.ai/api/mcp/stream",
+        "--header",
+        "Authorization: Bearer gogi_live_GnGsP0VDJDItRjaKTcJxqUxhHFa1ouvvv_39iFomtKU"
+      ]
+    }
+  }
+}
