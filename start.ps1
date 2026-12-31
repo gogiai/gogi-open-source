@@ -1,0 +1,10 @@
+﻿docker compose up --build -d
+Write-Host "`n--- BACKEND URLS ---"
+Write-Host "Frontend:  http://localhost:5173"
+Write-Host "Research:  http://localhost:8001"
+Write-Host "Validator: http://localhost:8000"
+Write-Host "Engine:    http://localhost:8008"
+Write-Host "`n--- DATABASE URLS ---"
+Write-Host "Research:  postgresql://gogi_user:karan-gogi@postgres:5432/research_work"
+Write-Host "Validator: postgresql://gogi_user:karan-gogi@postgres:5432/validator_db"
+Write-Host "Engine:    postgresql://gogi_user:karan-gogi@postgres:5432/engine_db"
